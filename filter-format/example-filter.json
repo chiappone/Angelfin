@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "1.0",
+  "title": "Example Movie",
+  "year": 2010,
+  "mediaType": "movie",
+  "ids": {
+    "imdb": "tt1234567",
+    "tmdb": "27205"
+  },
+  "release": {
+    "label": "US Blu-ray 2010",
+    "runtimeMs": 8883000,
+    "fps": 23.976,
+    "contentHash": "sha256:PLACEHOLDER",
+    "anchors": [
+      { "atMs": 0, "kind": "blackFrame" },
+      { "atMs": 600000, "kind": "chapter", "ref": "Chapter 2" }
+    ]
+  },
+  "source": {
+    "author": "community",
+    "createdUtc": "2026-06-06T00:00:00Z",
+    "notes": "Hand-timed against the US Blu-ray. Verify offset before relying on it."
+  },
+  "filters": [
+    {
+      "id": "lang-0001",
+      "startMs": 124500,
+      "endMs": 125100,
+      "action": "mute",
+      "category": "language",
+      "subcategory": "profanity",
+      "severity": 3,
+      "label": "f-word",
+      "fadeMs": 40
+    },
+    {
+      "id": "lang-0002",
+      "startMs": 743200,
+      "endMs": 743700,
+      "action": "mute",
+      "category": "language",
+      "subcategory": "blasphemy",
+      "severity": 4,
+      "label": "GD"
+    },
+    {
+      "id": "viol-0001",
+      "startMs": 3120000,
+      "endMs": 3148000,
+      "action": "skip",
+      "category": "violence",
+      "subcategory": "gore",
+      "severity": 5,
+      "label": "Graphic stabbing aftermath"
+    },
+    {
+      "id": "sex-0001",
+      "startMs": 5402000,
+      "endMs": 5455000,
+      "action": "skip",
+      "category": "sexNudity",
+      "subcategory": "nudity",
+      "severity": 4,
+      "label": "Bedroom scene"
+    }
+  ]
+}

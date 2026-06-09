@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Angelfin</title>
+</head>
+<body>
+<div id="AngelfinConfigPage" data-role="page" class="page type-interior pluginConfigurationPage"
+     data-controller="__plugin/AngelfinConfig.js">
+    <div data-role="content">
+        <div class="content-primary">
+            <form id="AngelfinConfigForm">
+                <div class="verticalSection">
+                    <h2 class="sectionTitle">Angelfin Content Filtering</h2>
+
+                    <div class="inputContainer">
+                        <label class="inputLabel" for="FilterDirectory">Filter directory</label>
+                        <input is="emby-input" type="text" id="FilterDirectory" />
+                        <div class="fieldDescription">Server path containing *.json filter sets.</div>
+                    </div>
+
+                    <div class="inputContainer">
+                        <label class="inputLabel" for="RuntimeToleranceMs">Runtime tolerance (ms)</label>
+                        <input is="emby-input" type="number" id="RuntimeToleranceMs" min="0" />
+                        <div class="fieldDescription">Reject filter sets whose release runtime differs from the file by more than this.</div>
+                    </div>
+
+                    <div class="selectContainer">
+                        <label class="selectLabel" for="SkipSegmentType">Skip segment type</label>
+                        <select is="emby-select" id="SkipSegmentType">
+                            <option value="Commercial">Commercial (web client)</option>
+                            <option value="Outro">Outro (Moonfin / Android TV)</option>
+                            <option value="Intro">Intro</option>
+                            <option value="Preview">Preview</option>
+                            <option value="Recap">Recap</option>
+                        </select>
+                        <div class="fieldDescription">Type used for skip segments. Clients only skip types they support; set to Outro for native clients like Moonfin.</div>
+                    </div>
+
+                    <h3>Categories to filter</h3>
+                    <label><input is="emby-checkbox" type="checkbox" id="FilterLanguage" /><span>Language</span></label>
+                    <label><input is="emby-checkbox" type="checkbox" id="FilterSexNudity" /><span>Sex / Nudity</span></label>
+                    <label><input is="emby-checkbox" type="checkbox" id="FilterViolence" /><span>Violence / Gore</span></label>
+                    <label><input is="emby-checkbox" type="checkbox" id="FilterSubstances" /><span>Alcohol / Drugs</span></label>
+                    <label><input is="emby-checkbox" type="checkbox" id="FilterMisc" /><span>Miscellaneous</span></label>
+
+                    <h3>Severity</h3>
+                    <label><input is="emby-checkbox" type="checkbox" id="EnableSeverityThreshold" /><span>Only apply at/above a severity threshold</span></label>
+                    <div class="inputContainer">
+                        <label class="inputLabel" for="SeverityThreshold">Severity threshold (1-5)</label>
+                        <input is="emby-input" type="number" id="SeverityThreshold" min="1" max="5" />
+                    </div>
+
+                    <button is="emby-button" type="submit" class="raised button-submit block">
+                        <span>Save</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="text/javascript">
+        var AngelfinConfig = { pluginId: 'a1f3e7c2-9b4d-4c8a-bf21-0d6e5a7c1234' };
+
+        document.querySelector('#AngelfinConfigPage').addEventListener('viewshow', function () {
+            Dashboard.showLoadingMsg();
+            ApiClient.getPluginConfiguration(AngelfinConfig.pluginId).then(function (config) {
+                document.querySelector('#FilterDirectory').value = config.FilterDirectory || '';
+                document.querySelector('#RuntimeToleranceMs').value = config.RuntimeToleranceMs;
+                document.querySelector('#SkipSegmentType').value = config.SkipSegmentType || 'Commercial';
+                document.querySelector('#FilterLanguage').checked = config.FilterLanguage;
+                document.querySelector('#FilterSexNudity').checked = config.FilterSexNudity;
+                document.querySelector('#FilterViolence').checked = config.FilterViolence;
+                document.querySelector('#FilterSubstances').checked = config.FilterSubstances;
+                document.querySelector('#FilterMisc').checked = config.FilterMisc;
+                document.querySelector('#EnableSeverityThreshold').checked = config.EnableSeverityThreshold;
+                document.querySelector('#SeverityThreshold').value = config.SeverityThreshold;
+                Dashboard.hideLoadingMsg();
+            });
+        });
+
+        document.querySelector('#AngelfinConfigForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            Dashboard.showLoadingMsg();
+            ApiClient.getPluginConfiguration(AngelfinConfig.pluginId).then(function (config) {
+                config.FilterDirectory = document.querySelector('#FilterDirectory').value;
+                config.RuntimeToleranceMs = parseInt(document.querySelector('#RuntimeToleranceMs').value, 10);
+                config.SkipSegmentType = document.querySelector('#SkipSegmentType').value;
+                config.FilterLanguage = document.querySelector('#FilterLanguage').checked;
+                config.FilterSexNudity = document.querySelector('#FilterSexNudity').checked;
+                config.FilterViolence = document.querySelector('#FilterViolence').checked;
+                config.FilterSubstances = document.querySelector('#FilterSubstances').checked;
+                config.FilterMisc = document.querySelector('#FilterMisc').checked;
+                config.EnableSeverityThreshold = document.querySelector('#EnableSeverityThreshold').checked;
+                config.SeverityThreshold = parseInt(document.querySelector('#SeverityThreshold').value, 10);
+                ApiClient.updatePluginConfiguration(AngelfinConfig.pluginId, config).then(function (result) {
+                    Dashboard.processPluginConfigurationUpdateResult(result);
+                });
+            });
+            return false;
+        });
+    </script>
+</div>
+</body>
+</html>

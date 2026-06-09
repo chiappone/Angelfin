@@ -1,0 +1,15 @@
+---
+name: "Angelfin"
+guid: "a1f3e7c2-9b4d-4c8a-bf21-0d6e5a7c1234"
+version: "0.1.0.0"
+targetAbi: "10.11.0.0"
+framework: "net9.0"
+overview: "VidAngel-style content filtering for Jellyfin."
+description: >
+  Applies time-coded mute/skip filters to media you already own. Skip filters are
+  exposed through the Media Segments API; mute filters are served via a REST endpoint
+  for a custom client to enforce, since Jellyfin has no native mute action yet.
+category: "General"
+owner: "angelfin"
+artifacts:
+  - "Jellyfin.Plugin.Angelfin.dll"
